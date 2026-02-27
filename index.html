@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Using Algebra to Solve Optimization Problems</title>
+
+<style>
+body{font-family:Arial;margin:0;background:linear-gradient(135deg,#c9e7ff,#e9d5ff,#ffd6e8);} 
+header{text-align:center;padding:40px;}
+.container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;padding:20px;}
+.card{background:white;padding:20px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.1);} 
+button{padding:10px 15px;border:none;background:#6a5acd;color:white;border-radius:8px;cursor:pointer;margin-top:8px;}
+.quizMenu{display:none;margin-top:10px;}
+.questionBox{margin-top:10px;background:#f3e8ff;padding:10px;border-radius:10px;}
+.solution{background:#e8ffe8;margin-top:10px;padding:10px;border-radius:8px;}
+input{padding:6px;margin-top:6px}
+.timer{font-weight:bold;margin-top:10px}
+.progress{height:12px;background:#ddd;border-radius:8px;margin-top:10px;overflow:hidden}
+.bar{height:100%;width:0%;background:#6a5acd}
+.grade{font-size:18px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Using Algebra to Solve Optimization Problems</h1>
+<p>Interactive Learning + Exam Style Quiz System</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Optimization Steps (Detailed)</h2>
+<p><b>Step 1:</b> Define a variable (usually x) representing the unknown.</p>
+<p><b>Step 2:</b> Form an equation using the information given.</p>
+<p><b>Step 3:</b> Use constraints to express everything using ONE variable.</p>
+<p><b>Step 4:</b> Create a quadratic equation.</p>
+<p><b>Step 5:</b> Use the optimization formula: x = −b / 2a.</p>
+<p><b>Step 6:</b> Substitute x back to find maximum or minimum value.</p>
+<p><b>Example:</b> A = 20x − x² → x = −20/(2×−1) = 10 gives maximum area.</p>
+</div>
+
+<div class="card">
+<h2>Algebra Optimization Solver</h2>
+Length:<br><input id="length" type="number"><br>
+Width:<br><input id="width" type="number"><br>
+Cut size x:<br><input id="cut" type="number"><br>
+<button onclick="solve()">Solve</button>
+<div id="answer" class="solution"></div>
+</div>
+
+<div class="card">
+<h2>Optimization Exam Quiz</h2>
+<button onclick="toggleMenu()">Open Quiz Menu</button>
+
+<div id="quizMenu" class="quizMenu">
+<h3>Select Level</h3>
+<button onclick="startQuiz(1)">Level 1</button>
+<button onclick="startQuiz(2)">Level 2</button>
+<button onclick="startQuiz(3)">Level 3</button>
+<button onclick="startQuiz(4)">Level 4</button>
+<button onclick="startQuiz(5)">Level 5</button>
+</div>
+
+<div class="timer" id="timer"></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="quizArea"></div>
+<div id="analysis" class="solution"></div>
+
+</div>
+
+</div>
+
+<script>
+// ================= BASIC SOLVER =================
+function solve(){
+let L=parseFloat(document.getElementById('length').value||0);
+let W=parseFloat(document.getElementById('width').value||0);
+let x=parseFloat(document.getElementById('cut').value||0);
+let newL=L-2*x;
+let newW=W-2*x;
+let V=x*newL*newW;
+
+document.getElementById('answer').innerHTML=
+"<b>Working:</b><br>New Length="+L+" - 2("+x+") = "+newL+
+"<br>New Width="+W+" - 2("+x+") = "+newW+
+"<br>Volume = "+x+" × "+newL+" × "+newW+
+"<br><b>Final Volume = "+V+"</b>";
+}
+
+// ================= MENU =================
+function toggleMenu(){
+let menu=document.getElementById('quizMenu');
+menu.style.display = (menu.style.display==='block') ? 'none' : 'block';
+}
+
+// ================= QUIZ SYSTEM =================
+let currentQuestions=[];
+let timeLeft=0;
+let timerInterval;
+
+const questionBank={
+1:[
+{q:"A = 12x − x². Find x for maximum area.",a:"6",e:"x=-b/2a = -12/(2×-1)=6."},
+{q:"State the vertex formula used in optimization.",a:"-b/2a",e:"Turning point formula."},
+{q:"If a<0 in a quadratic, does it give max or min?",a:"maximum",e:"Negative a gives maximum."},
+{q:"Identify a in 5x²+3x+1.",a:"5",e:"Coefficient of x²."},
+{q:"Optimization usually forms what equation type?",a:"quadratic",e:"Optimization leads to quadratics."},
+{q:"Turning point is also called?",a:"vertex",e:"Vertex."},
+{q:"Parabola opening upward gives?",a:"minimum",e:"Positive a gives minimum."}
+],
+2:[
+{q:"Perimeter 40. Express W in terms of L.",a:"20-l",e:"2L+2W=40 → W=20−L."},
+{q:"Write area if W=20−L.",a:"l(20-l)",e:"Area=L×W."},
+{q:"Expand L(20−L).",a:"20l-l^2",e:"Multiply."},
+{q:"Find L maximizing 20L−L².",a:"10",e:"x=-20/(2×-1)=10."},
+{q:"Best rectangle becomes?",a:"square",e:"Max when L=W."},
+{q:"Optimization reduces to how many variables?",a:"one",e:"Substitute."},
+{q:"Graph used is a?",a:"parabola",e:"Quadratic graph."}
+],
+3:[
+{q:"30 by 20 sheet: new length after cuts?",a:"30-2x",e:"Subtract 2x."},
+{q:"New width?",a:"20-2x",e:"Subtract 2x."},
+{q:"Height of box?",a:"x",e:"Cut becomes height."},
+{q:"Volume expression?",a:"x(30-2x)(20-2x)",e:"V=lwh."},
+{q:"What is optimized?",a:"volume",e:"Maximize volume."},
+{q:"Why subtract 2x?",a:"two corners",e:"Cuts both sides."},
+{q:"Variable optimized is?",a:"x",e:"Solve for x."}
+],
+4:[
+{q:"60m fencing: express W in terms of L.",a:"30-l",e:"2L+2W=60."},
+{q:"Area equation?",a:"l(30-l)",e:"A=L×W."},
+{q:"Expand L(30−L).",a:"30l-l^2",e:"Multiply."},
+{q:"Find L giving maximum area.",a:"15",e:"x=-30/(2×-1)=15."},
+{q:"Optimal rectangle becomes?",a:"square",e:"Max when equal."},
+{q:"Optimization point called?",a:"vertex",e:"Turning point."},
+{q:"Constraint gives what?",a:"relation",e:"Links variables."}
+],
+5:[
+{q:"For A=-2x²+40x find x for max.",a:"10",e:"x=-40/(2×-2)=10."},
+{q:"Why maximum occurs?",a:"a<0",e:"Negative coefficient."},
+{q:"Next step after finding x?",a:"substitute back",e:"Find optimal value."},
+{q:"Optimization target called?",a:"objective",e:"Objective function."},
+{q:"Restriction is called?",a:"constraint",e:"Constraint."},
+{q:"Vertex gives?",a:"maximum or minimum",e:"Optimum value."},
+{q:"Method used?",a:"-b/2a",e:"Vertex formula."}
+]
+};
+
+function randomize(arr,count){
+return [...arr].sort(()=>0.5-Math.random()).slice(0,count);
+}
+
+function startQuiz(level){
+currentQuestions=randomize(questionBank[level],7);
+let html="<h3>Level "+level+" Exam Questions</h3>";
+currentQuestions.forEach((q,i)=>{
+html+=`<div class='questionBox'>${i+1}. ${q.q}<br><input id='ans${i}'></div>`;
+});
+html+="<button onclick='submitQuiz()'>Submit</button>";
+document.getElementById('quizArea').innerHTML=html;
+document.getElementById('analysis').innerHTML="";
+startTimer(210);
+}
+
+function startTimer(seconds){
+clearInterval(timerInterval);
+timeLeft=seconds;
+updateTimer();
+timerInterval=setInterval(()=>{
+timeLeft--;
+updateTimer();
+if(timeLeft<=0){
+clearInterval(timerInterval);
+submitQuiz();
+}
+},1000);
+}
+
+function updateTimer(){
+document.getElementById('timer').innerText="Time Left: "+timeLeft+"s";
+document.getElementById('bar').style.width=((timeLeft/210)*100)+"%";
+}
+
+function submitQuiz(){
+clearInterval(timerInterval);
+let correct=0;
+let feedback="<h3>Exam Analysis</h3>";
+currentQuestions.forEach((q,i)=>{
+let user=(document.getElementById('ans'+i)?.value||'').toLowerCase().trim();
+if(user===q.a){correct++;}
+else{feedback+=`Question ${i+1}: Correct Answer = ${q.a}<br>Method: ${q.e}<br><br>`;}
+});
+let percent=(correct/currentQuestions.length)*100;
+let grade="E";
+if(percent>=80)grade="A";
+else if(percent>=60)grade="B";
+else if(percent>=50)grade="C";
+else if(percent>=40)grade="D";
+feedback+=`<div class='grade'>Score: ${percent.toFixed(0)}% | Grade: ${grade}</div>`;
+document.getElementById('analysis').innerHTML=feedback;
+}
+
+// ================= TEST CASES =================
+function runTests(){
+console.log('Running basic tests...');
+// Test randomize length
+let sample=randomize(questionBank[1],7);
+console.assert(sample.length===7,'Randomize should return 7 questions');
+// Test toggle menu
+let menu=document.getElementById('quizMenu');
+let before=menu.style.display;
+toggleMenu();
+let after=menu.style.display;
+console.assert(before!==after,'toggleMenu should change display');
+toggleMenu();
+console.log('Tests completed');
+}
+
+document.addEventListener('DOMContentLoaded',runTests);
+</script>
+
+</body>
+</html>
